@@ -81,12 +81,12 @@ function initInteractiveParticles() {
     constructor() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
-      this.size = Math.random() * 3 + 1;
+      this.size = Math.random() * 2.5 + 1;
       this.baseX = this.x;
       this.baseY = this.y;
-      this.vx = (Math.random() - 0.5) * 1.5;
-      this.vy = (Math.random() - 0.5) * 1.5;
-      this.color = "rgba(108, 92, 231, 0.4)";
+      this.vx = (Math.random() - 0.5) * 1.2;
+      this.vy = (Math.random() - 0.5) * 1.2;
+      this.color = "rgba(79, 70, 229, 0.35)";
     }
 
     draw() {
@@ -103,7 +103,6 @@ function initInteractiveParticles() {
       if (this.x < 0 || this.x > width) this.vx *= -1;
       if (this.y < 0 || this.y > height) this.vy *= -1;
 
-      // Interatividade com o ponteiro do mouse
       if (mouse.x && mouse.y) {
         let dx = mouse.x - this.x;
         let dy = mouse.y - this.y;
@@ -113,19 +112,18 @@ function initInteractiveParticles() {
           let force = (mouse.radius - distance) / mouse.radius;
           let directionX = dx / distance;
           let directionY = dy / distance;
-          this.x -= directionX * force * 5;
-          this.y -= directionY * force * 5;
+          this.x -= directionX * force * 4;
+          this.y -= directionY * force * 4;
         }
       }
     }
   }
 
-  const particles = Array.from({ length: 45 }, () => new Particle());
+  const particles = Array.from({ length: 40 }, () => new Particle());
 
   function animate() {
     ctx.clearRect(0, 0, width, height);
 
-    // Conectar partículas com linhas (Particle Network)
     for (let a = 0; a < particles.length; a++) {
       for (let b = a; b < particles.length; b++) {
         let dx = particles[a].x - particles[b].x;
@@ -133,7 +131,7 @@ function initInteractiveParticles() {
         let distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < 100) {
-          ctx.strokeStyle = `rgba(108, 92, 231, ${1 - distance / 100})`;
+          ctx.strokeStyle = `rgba(79, 70, 229, ${0.8 - distance / 100})`;
           ctx.lineWidth = 0.5;
           ctx.beginPath();
           ctx.moveTo(particles[a].x, particles[a].y);
@@ -217,7 +215,7 @@ function initGSAPScrollytelling() {
   gsap.utils.toArray(".gs-reveal").forEach((element) => {
     gsap.fromTo(
       element,
-      { y: 50, opacity: 0 },
+      { y: 40, opacity: 0 },
       {
         y: 0,
         opacity: 1,
@@ -289,7 +287,7 @@ btnGeneratePdf.addEventListener("click", () => {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.setTextColor(108, 92, 231);
+  doc.setTextColor(79, 70, 229);
   doc.text("BiblioTech - Relatório do Acervo", 14, 20);
 
   const tableData = currentFilteredBooks.map((book, index) => [
@@ -305,7 +303,7 @@ btnGeneratePdf.addEventListener("click", () => {
     head: [["#", "Título", "Autor", "Ano", "Status"]],
     body: tableData,
     theme: "grid",
-    headStyles: { fillColor: [108, 92, 231] }
+    headStyles: { fillColor: [79, 70, 229] }
   });
 
   doc.save("acervo_bibliotech.pdf");
