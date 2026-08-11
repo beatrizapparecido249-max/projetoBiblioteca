@@ -56,7 +56,7 @@ let currentFilteredBooks = [];
 let currentTab = "all";
 
 // --------------------------------------------------------------------------
-// 1. SISTEMA DE PARTÍCULAS INTERATIVAS NO MOUSE (CANVAS)
+// 1. SISTEMA DE FAÍSCAS MÁGICAS DOURADAS (CANVAS LUMOS)
 // --------------------------------------------------------------------------
 function initInteractiveParticles() {
   const canvas = document.getElementById("particle-canvas");
@@ -70,29 +70,30 @@ function initInteractiveParticles() {
     height = canvas.height = window.innerHeight;
   });
 
-  const mouse = { x: null, y: null, radius: 120 };
+  const mouse = { x: null, y: null, radius: 140 };
 
   window.addEventListener("mousemove", (e) => {
     mouse.x = e.x;
     mouse.y = e.y;
   });
 
-  class Particle {
+  class MagicParticle {
     constructor() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
       this.size = Math.random() * 2.5 + 1;
-      this.baseX = this.x;
-      this.baseY = this.y;
-      this.vx = (Math.random() - 0.5) * 1.2;
-      this.vy = (Math.random() - 0.5) * 1.2;
-      this.color = "rgba(79, 70, 229, 0.35)";
+      this.vx = (Math.random() - 0.5) * 0.8;
+      this.vy = (Math.random() - 0.5) * 0.8;
+      this.colors = ["rgba(238, 186, 48, 0.6)", "rgba(255, 215, 0, 0.7)", "rgba(244, 235, 208, 0.5)"];
+      this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
     }
 
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fillStyle = this.color;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = "#eeba30";
       ctx.fill();
     }
 
@@ -112,14 +113,14 @@ function initInteractiveParticles() {
           let force = (mouse.radius - distance) / mouse.radius;
           let directionX = dx / distance;
           let directionY = dy / distance;
-          this.x -= directionX * force * 4;
-          this.y -= directionY * force * 4;
+          this.x -= directionX * force * 3;
+          this.y -= directionY * force * 3;
         }
       }
     }
   }
 
-  const particles = Array.from({ length: 40 }, () => new Particle());
+  const particles = Array.from({ length: 45 }, () => new MagicParticle());
 
   function animate() {
     ctx.clearRect(0, 0, width, height);
@@ -130,9 +131,9 @@ function initInteractiveParticles() {
         let dy = particles[a].y - particles[b].y;
         let distance = Math.sqrt(dx * dx + dy * dy);
 
-        if (distance < 100) {
-          ctx.strokeStyle = `rgba(79, 70, 229, ${0.8 - distance / 100})`;
-          ctx.lineWidth = 0.5;
+        if (distance < 110) {
+          ctx.strokeStyle = `rgba(238, 186, 48, ${0.4 - distance / 110})`;
+          ctx.lineWidth = 0.6;
           ctx.beginPath();
           ctx.moveTo(particles[a].x, particles[a].y);
           ctx.lineTo(particles[b].x, particles[b].y);
@@ -153,7 +154,7 @@ function initInteractiveParticles() {
 }
 
 // --------------------------------------------------------------------------
-// 2. PARALLAX EFFECT MOUSE MOVE
+// 2. EFEITO PARALLAX NO PONTEIRO DO RATO
 // --------------------------------------------------------------------------
 function initParallaxEffect() {
   const parallaxElements = document.querySelectorAll("[data-parallax-speed]");
@@ -170,24 +171,24 @@ function initParallaxEffect() {
 }
 
 // --------------------------------------------------------------------------
-// 3. INTRO ANIMATION & GSAP SCROLLYTELLING
+// 3. INTRO HOGWARTS ANIMATION & GSAP
 // --------------------------------------------------------------------------
 function startIntro() {
   const introOverlay = document.getElementById("intro-overlay");
   const body = document.body;
   const statusText = document.querySelector(".loader-status");
 
-  const statuses = [
-    "Ativando motor gráfico...",
-    "Carregando rede de partículas...",
-    "Conectando ao banco de dados...",
-    "Pronto para navegação!"
+  const magicalStatuses = [
+    "Consultando o Chapéu Seletor...",
+    "Conectando à Biblioteca de Hogwarts...",
+    "Desbloqueando feitiços de busca...",
+    "Lumos! Acervo Revelado!"
   ];
 
   let sIndex = 0;
   const statusInterval = setInterval(() => {
-    if (sIndex < statuses.length) {
-      statusText.textContent = statuses[sIndex];
+    if (sIndex < magicalStatuses.length) {
+      statusText.textContent = magicalStatuses[sIndex];
       sIndex++;
     }
   }, 700);
@@ -202,7 +203,7 @@ function startIntro() {
 
       setTimeout(() => {
         introOverlay.remove();
-        showToast("Bem-vindo ao BiblioTech!", "info");
+        showToast("Bem-vindo ao Acervo Mágico BiblioTech!", "info");
         initGSAPScrollytelling();
       }, 1000);
     }, 500);
@@ -232,11 +233,11 @@ function initGSAPScrollytelling() {
 }
 
 // --------------------------------------------------------------------------
-// 4. TYPEWRITER EFFECT
+// 4. DIGITAÇÃO DE SUBTÍTULO
 // --------------------------------------------------------------------------
 function initTypewriterEffect() {
   const textElement = document.getElementById("typewriter-text");
-  const fullText = "Sistema de Gerenciamento de Acervo Escolar";
+  const fullText = "Gestão de Acervo Mágico & Obras Raras";
   let index = 0;
 
   textElement.innerHTML = `<span class="typewriter-cursor"></span>`;
@@ -255,12 +256,12 @@ function initTypewriterEffect() {
 }
 
 // --------------------------------------------------------------------------
-// 5. GERENCIADOR DE NOTIFICAÇÕES (TOAST)
+// 5. TOAST NOTIFICATIONS MÁGICAS
 // --------------------------------------------------------------------------
 function showToast(message, type = "success") {
   const toast = document.createElement("div");
   toast.className = `toast toast-${type}`;
-  const icon = type === "success" ? "✅" : type === "error" ? "❌" : "ℹ️";
+  const icon = type === "success" ? "✨" : type === "error" ? "⚡" : "📜";
 
   toast.innerHTML = `<span class="toast-icon">${icon}</span><span>${message}</span>`;
   toastContainer.appendChild(toast);
@@ -274,11 +275,11 @@ function showToast(message, type = "success") {
 }
 
 // --------------------------------------------------------------------------
-// 6. EXPORTAÇÃO EM PDF
+// 6. EXPORTAÇÃO EM PERGAMINHO (PDF)
 // --------------------------------------------------------------------------
 btnGeneratePdf.addEventListener("click", () => {
   if (!currentFilteredBooks || currentFilteredBooks.length === 0) {
-    showToast("Não há livros para exportar em PDF.", "info");
+    showToast("Não há tomos para exportar.", "info");
     return;
   }
 
@@ -287,8 +288,8 @@ btnGeneratePdf.addEventListener("click", () => {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.setTextColor(79, 70, 229);
-  doc.text("BiblioTech - Relatório do Acervo", 14, 20);
+  doc.setTextColor(116, 0, 1);
+  doc.text("BiblioTech - Relatorio do Acervo Magico", 14, 20);
 
   const tableData = currentFilteredBooks.map((book, index) => [
     index + 1,
@@ -300,35 +301,34 @@ btnGeneratePdf.addEventListener("click", () => {
 
   doc.autoTable({
     startY: 30,
-    head: [["#", "Título", "Autor", "Ano", "Status"]],
+    head: [["#", "Titulo", "Autor / Bruxo", "Ano", "Status"]],
     body: tableData,
     theme: "grid",
-    headStyles: { fillColor: [79, 70, 229] }
+    headStyles: { fillColor: [116, 0, 1] }
   });
 
-  doc.save("acervo_bibliotech.pdf");
-  showToast("Relatório PDF gerado!", "success");
+  doc.save("acervo_magico_bibliotech.pdf");
+  showToast("Pergaminho PDF gerado!", "success");
 });
 
 // --------------------------------------------------------------------------
-// 7. INICIALIZAÇÃO DE EVENTOS
+// 7. EVENTOS & FIREBASE
 // --------------------------------------------------------------------------
 document.addEventListener("DOMContentLoaded", () => {
   startIntro();
   initInteractiveParticles();
   initParallaxEffect();
   initTypewriterEffect();
-  loadOpenLibraryCatalog("classic literature");
+  loadOpenLibraryCatalog("harry potter");
 });
 
-// Busca no Catálogo API
 btnCatalogSearch.addEventListener("click", () => {
   const query = catalogSearchInput.value.trim();
   if (query) loadOpenLibraryCatalog(query);
 });
 
 async function loadOpenLibraryCatalog(searchTerm) {
-  catalogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">⌛ Carregando livros da API OpenLibrary...</p>`;
+  catalogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">⚡ Invocando obras da biblioteca...</p>`;
 
   try {
     const response = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(searchTerm)}&limit=12`);
@@ -337,7 +337,7 @@ async function loadOpenLibraryCatalog(searchTerm) {
     catalogGrid.innerHTML = "";
 
     if (!data.docs || data.docs.length === 0) {
-      catalogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">Nenhum livro encontrado.</p>`;
+      catalogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">Nenhuma obra encontrada.</p>`;
       return;
     }
 
@@ -359,7 +359,7 @@ async function loadOpenLibraryCatalog(searchTerm) {
         <div class="catalog-card-title">${escapeHtml(title)}</div>
         <div class="catalog-card-author">${escapeHtml(author)}</div>
         <button class="btn-add-catalog ${isAlreadySaved ? "added" : ""}" ${isAlreadySaved ? "disabled" : ""}>
-          ${isAlreadySaved ? "Adicionado ✅" : "➕ Adicionar ao Acervo"}
+          ${isAlreadySaved ? "Guardado ✨" : "🪄 Adicionar ao Acervo"}
         </button>
       `;
 
@@ -368,7 +368,7 @@ async function loadOpenLibraryCatalog(searchTerm) {
         if (btnAdd.classList.contains("added")) return;
         const success = await quickAddBook(title, author, year, coverUrl);
         if (success) {
-          btnAdd.textContent = "Adicionado ✅";
+          btnAdd.textContent = "Guardado ✨";
           btnAdd.classList.add("added");
           btnAdd.disabled = true;
         }
@@ -377,14 +377,14 @@ async function loadOpenLibraryCatalog(searchTerm) {
       catalogGrid.appendChild(card);
     });
   } catch (error) {
-    catalogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: red;">Erro ao conectar com a API OpenLibrary.</p>`;
+    catalogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--badge-emprestado-text);">Erro ao conectar com a OpenLibrary.</p>`;
   }
 }
 
 async function quickAddBook(title, author, year, coverUrl) {
   try {
     await addDoc(booksRef, { title, author, year: Number(year) || null, status: "Disponível", coverUrl });
-    showToast(`"${title}" foi adicionado com sucesso ao seu Acervo!`, "success");
+    showToast(`"${title}" foi adicionado ao seu acervo!`, "success");
     return true;
   } catch (error) {
     showToast("Erro ao salvar no banco de dados.", "error");
@@ -392,7 +392,6 @@ async function quickAddBook(title, author, year, coverUrl) {
   }
 }
 
-// Autopreencher via API
 btnApiSearch.addEventListener("click", async () => {
   const query = apiSearchInput.value.trim();
   if (!query) return showToast("Digite um termo para busca.", "info");
@@ -407,16 +406,15 @@ btnApiSearch.addEventListener("click", async () => {
       authorInput.value = book.author_name ? book.author_name.join(", ") : "Desconhecido";
       yearInput.value = book.first_publish_year || "";
       coverUrlInput.value = book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg` : "";
-      showToast("Dados do livro carregados!", "success");
+      showToast("Dados da obra revelados!", "success");
     } else {
-      showToast("Nenhum livro encontrado.", "info");
+      showToast("Nenhuma obra encontrada.", "info");
     }
   } catch (err) {
     showToast("Erro na busca da API.", "error");
   }
 });
 
-// Firebase Observer & Filtros
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     tabButtons.forEach((b) => b.classList.remove("active"));
@@ -454,7 +452,7 @@ function applyFilters() {
 function renderBooks(books) {
   booksList.innerHTML = "";
   if (books.length === 0) {
-    booksList.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhum livro salvo encontrado.</td></tr>`;
+    booksList.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhum tomo encontrado.</td></tr>`;
     return;
   }
 
@@ -463,7 +461,7 @@ function renderBooks(books) {
     const badgeClass = book.status === "Disponível" ? "badge-disponivel" : "badge-emprestado";
     const coverHTML = book.coverUrl
       ? `<img src="${book.coverUrl}" class="book-cover" />`
-      : `<div class="book-cover-placeholder">📘</div>`;
+      : `<div class="book-cover-placeholder">📜</div>`;
 
     tr.innerHTML = `
       <td>${coverHTML}</td>
@@ -497,14 +495,14 @@ bookForm.addEventListener("submit", async (e) => {
   try {
     if (id) {
       await updateDoc(doc(db, "books", id), bookData);
-      showToast("Livro atualizado com sucesso!", "success");
+      showToast("Tomo atualizado com sucesso!", "success");
     } else {
       await addDoc(booksRef, bookData);
-      showToast("Livro cadastrado com sucesso!", "success");
+      showToast("Tomo registrado com sucesso!", "success");
     }
     resetForm();
   } catch (error) {
-    showToast("Erro ao salvar o livro.", "error");
+    showToast("Erro ao salvar o tomo.", "error");
   }
 });
 
@@ -515,18 +513,18 @@ function prepareEdit(book) {
   authorInput.value = book.author;
   yearInput.value = book.year || "";
   statusInput.value = book.status;
-  formTitle.textContent = "Editar Livro";
-  btnSave.textContent = "Atualizar";
+  formTitle.textContent = "Editar Tomo";
+  btnSave.textContent = "Atualizar Tomo";
   btnCancel.style.display = "block";
 }
 
 async function deleteBook(id) {
-  if (confirm("Excluir este livro?")) {
+  if (confirm("Deseja banir este tomo do acervo?")) {
     try {
       await deleteDoc(doc(db, "books", id));
-      showToast("Livro removido com sucesso!", "info");
+      showToast("Tomo removido com sucesso!", "info");
     } catch (error) {
-      showToast("Erro ao remover o livro.", "error");
+      showToast("Erro ao remover o tomo.", "error");
     }
   }
 }
@@ -537,8 +535,8 @@ function resetForm() {
   bookForm.reset();
   bookIdInput.value = "";
   coverUrlInput.value = "";
-  formTitle.textContent = "Cadastrar Novo Livro";
-  btnSave.textContent = "Salvar no Banco";
+  formTitle.textContent = "Registrar Novo Tomo";
+  btnSave.textContent = "Salvar no Acervo";
   btnCancel.style.display = "none";
 }
 

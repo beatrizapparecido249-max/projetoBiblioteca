@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BiblioTech - Gerenciamento de Acervo</title>
+  <title>BiblioTech - Acervo Mágico</title>
   <link rel="stylesheet" href="style.css" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -20,40 +20,27 @@
 
   <canvas id="particle-canvas"></canvas>
 
-  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
-    <defs>
-      <filter id="liquid-vfx">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
-        <feColorMatrix in="blur" mode="matrix" values="
-          1 0 0 0 0  
-          0 1 0 0 0  
-          0 0 1 0 0  
-          0 0 0 20 -9" result="liquid" />
-        <feComposite in="SourceGraphic" in2="liquid" operator="atop" />
-      </filter>
-    </defs>
-  </svg>
-
   <div id="intro-overlay">
-    <div class="liquid-vfx-container">
-      <div class="liquid-blob blob-1"></div>
-      <div class="liquid-blob blob-2"></div>
-      <div class="liquid-blob blob-3"></div>
+    <div class="magic-circle-bg"></div>
+
+    <div class="floating-candles-container">
+      <div class="candle candle-1"><div class="flame"></div></div>
+      <div class="candle candle-2"><div class="flame"></div></div>
+      <div class="candle candle-3"><div class="flame"></div></div>
+      <div class="candle candle-4"><div class="flame"></div></div>
     </div>
 
     <div class="intro-content">
-      <div class="book-animation" data-parallax-speed="0.2">
-        <div class="magic-book">
-          <span class="book-icon">📖</span>
-          <div class="book-glow"></div>
-        </div>
+      <div class="wand-magic-wrapper" data-parallax-speed="0.2">
+        <div class="lumos-orb"></div>
+        <span class="wand-icon">🪄</span>
       </div>
       
       <div class="intro-title-wrapper" data-parallax-speed="0.1">
-        <div class="comment-title-box">
-          <div class="comment-badge-dot"></div>
-          <h2 class="reveal-text glitch-effect" data-text="BiblioTech">BiblioTech</h2>
-          <span class="comment-tail"></span>
+        <div class="magic-title-box">
+          <span class="crest-symbol">⚡</span>
+          <h2 class="reveal-text magical-shimmer" data-text="BiblioTech">BiblioTech</h2>
+          <span class="sub-crest">Acervo Mágico</span>
         </div>
       </div>
 
@@ -61,7 +48,7 @@
         <div class="loader-bar-container">
           <div class="loader-bar-fill"></div>
         </div>
-        <p class="loader-status">Indexando acervo digital...</p>
+        <p class="loader-status">Invocando os tomos antigos...</p>
       </div>
     </div>
     
@@ -84,7 +71,7 @@
 
     <header class="main-header gs-reveal">
       <div class="logo-container">
-        <span class="icon animated-icon micro-hover">📚</span>
+        <span class="icon animated-icon micro-hover">⚡</span>
         <div class="logo-text-wrapper">
           <h1 class="animated-logo-text">BiblioTech</h1>
         </div>
@@ -94,21 +81,21 @@
 
     <section class="stats-container gs-reveal">
       <div class="stat-card micro-hover">
-        <div class="stat-icon">📖</div>
+        <div class="stat-icon">📜</div>
         <div class="stat-info">
           <h3 id="total-books">0</h3>
           <p>Total no Acervo</p>
         </div>
       </div>
       <div class="stat-card micro-hover">
-        <div class="stat-icon">✅</div>
+        <div class="stat-icon">✨</div>
         <div class="stat-info">
           <h3 id="available-books">0</h3>
           <p>Disponíveis</p>
         </div>
       </div>
       <div class="stat-card micro-hover">
-        <div class="stat-icon">🤝</div>
+        <div class="stat-icon">🔮</div>
         <div class="stat-info">
           <h3 id="borrowed-books">0</h3>
           <p>Emprestados</p>
@@ -118,13 +105,13 @@
 
     <main class="container">
       <section class="card form-section gs-reveal">
-        <h2 id="form-title">Cadastrar Novo Livro</h2>
+        <h2 id="form-title">Registrar Novo Tomo</h2>
         
         <div class="api-search-container">
-          <label for="api-search">Autopreencher via OpenLibrary API</label>
+          <label for="api-search">Revelar via OpenLibrary API</label>
           <div class="api-search-box">
-            <input type="text" id="api-search" placeholder="Digite ISBN ou Título" />
-            <button type="button" id="btn-api-search" class="btn btn-accent micro-hover">🔍 Buscar</button>
+            <input type="text" id="api-search" placeholder="Digite ISBN ou Título..." />
+            <button type="button" id="btn-api-search" class="btn btn-accent micro-hover">🔍 Encantar</button>
           </div>
         </div>
 
@@ -136,18 +123,18 @@
 
           <div class="form-group">
             <label for="title">Título do Livro</label>
-            <input type="text" id="title" placeholder="Ex: O Pequeno Príncipe" required />
+            <input type="text" id="title" placeholder="Ex: Harry Potter e a Pedra Filosofal" required />
           </div>
 
           <div class="form-group">
-            <label for="author">Autor</label>
-            <input type="text" id="author" placeholder="Ex: Antoine de Saint-Exupéry" required />
+            <label for="author">Autor / Bruxo</label>
+            <input type="text" id="author" placeholder="Ex: J.K. Rowling" required />
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="year">Ano de Publicação</label>
-              <input type="number" id="year" placeholder="Ex: 1943" required />
+              <input type="number" id="year" placeholder="Ex: 1997" required />
             </div>
 
             <div class="form-group">
@@ -160,7 +147,7 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" id="btn-save" class="btn btn-primary micro-hover">Salvar no Banco</button>
+            <button type="submit" id="btn-save" class="btn btn-primary micro-hover">Salvar no Acervo</button>
             <button type="button" id="btn-cancel" class="btn btn-secondary micro-hover" style="display: none;">Cancelar</button>
           </div>
         </form>
@@ -168,19 +155,19 @@
 
       <section class="card table-section gs-reveal">
         <div class="table-header">
-          <h2>Seu Acervo (Salvos)</h2>
+          <h2>Seu Acervo Guardado</h2>
           <div class="header-actions">
-            <button id="btn-generate-pdf" class="btn btn-pdf micro-hover">📄 Exportar PDF</button>
+            <button id="btn-generate-pdf" class="btn btn-pdf micro-hover">📜 Exportar Pergaminho (PDF)</button>
             <div class="search-box">
               <span class="search-icon">🔍</span>
-              <input type="text" id="search-input" placeholder="Pesquisar..." />
+              <input type="text" id="search-input" placeholder="Buscar feitiço ou obra..." />
             </div>
           </div>
         </div>
 
         <div class="filter-tabs">
-          <button class="tab-btn active micro-hover" data-tab="all">📚 Todos Salvos</button>
-          <button class="tab-btn micro-hover" data-tab="Disponível">✅ Disponíveis</button>
+          <button class="tab-btn active micro-hover" data-tab="all">📚 Todos os Tomos</button>
+          <button class="tab-btn micro-hover" data-tab="Disponível">✨ Disponíveis</button>
           <button class="tab-btn micro-hover" data-tab="Emprestado">🤝 Emprestados</button>
         </div>
 
@@ -197,7 +184,7 @@
               </tr>
             </thead>
             <tbody id="books-list">
-              </tbody>
+            </tbody>
           </table>
         </div>
       </section>
@@ -205,17 +192,17 @@
 
     <section class="catalog-container gs-reveal">
       <div class="catalog-header">
-        <h2>🌐 Catálogo de Livros da OpenLibrary API</h2>
-        <p>Explore livros diretamente da API e adicione ao seu acervo com 1 clique.</p>
+        <h2>🌐 Biblioteca Global da OpenLibrary API</h2>
+        <p>Explore o acervo do mundo mágico e adicione tomos à sua coleção privada.</p>
         
         <div class="catalog-filter-bar">
-          <input type="text" id="catalog-search" placeholder="Pesquisar qualquer livro na API..." />
-          <button id="btn-catalog-search" class="btn btn-primary micro-hover">Buscar na API</button>
+          <input type="text" id="catalog-search" placeholder="Pesquisar qualquer obra na biblioteca..." />
+          <button id="btn-catalog-search" class="btn btn-primary micro-hover">Lumos Busca</button>
         </div>
       </div>
 
       <div id="catalog-grid" class="catalog-grid">
-        </div>
+      </div>
     </section>
 
     <div id="toast-container"></div>
